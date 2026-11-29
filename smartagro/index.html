@@ -376,13 +376,15 @@ body.obs .install-chip{display:none}
 .w-create{background:var(--leaf);color:#fff}
 .w-demo{min-height:52px;font-size:17px}
 .w-foot{text-align:center;font-size:13.5px;color:var(--muted)}
-@media (max-height:800px){.w-chips{display:none}.w-title{font-size:24px}.w-teaser{font-size:15px}.w-top svg{width:52px;height:52px}.w-name{font-size:26px}.w-in{gap:10px;padding-top:16px}.w-hero .w-in{padding-bottom:36px}.w-card{gap:9px;padding:14px}.w-card .inp{min-height:42px}.w-card .btn{min-height:42px}}
+@media (max-height:800px){.w-title{font-size:24px}.w-teaser{font-size:15px}.w-top svg{width:52px;height:52px}.w-name{font-size:26px}.w-in{gap:10px;padding-top:16px}.w-hero .w-in{padding-bottom:36px}.w-card{gap:9px;padding:14px}.w-card .inp{min-height:42px}.w-card .btn{min-height:42px}}
 .wx-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .wx-btn{background:var(--brand-btn);color:var(--brand-btn-ink)}
 .wx .wx-link{color:inherit;padding:6px 0}
 .wx-busy{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
 .wx-err{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700}
 .wx-note{font-size:13px;opacity:.85;margin-top:-4px}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:1.45}
+.wx-err .wx-link{font-size:13.5px;padding:0;margin-left:2px}
 .wx-err svg{flex:none;margin-top:2px}
 .btn[disabled] svg{opacity:.8}
 .inp:disabled{background:var(--surface-2);cursor:not-allowed}
@@ -528,7 +530,7 @@ details.more[open]{display:flex;flex-direction:column;gap:10px}
     </div>
     <h1 class="w-title" id="w-title" tabindex="-1">Your whole farm, in your hand.</h1>
     <p class="w-teaser">See which trees, crops and animals need attention, get weather alerts for where you farm, and learn what to do each season.</p>
-    <div class="w-chips" aria-label="What SmartAgro covers"><span>Trees</span><span>Crops</span><span>Livestock</span><span>Weather</span><span>Training</span></div>
+    <div class="w-chips" aria-label="What SmartAgro covers"><span>Agriculture</span><span>Finance</span><span>Nature</span></div>
   </div></div>
   <div class="w-in w-body">
     <div class="w-card">
@@ -1186,7 +1188,7 @@ ICONS.pin = '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z
 ICONS.lock = '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>';
 const WXK = 'smartagro.weather.v1';
 const NOW_SKY = {sun:'Clear', partly:'Partly cloudy', cloud:'Cloudy', rain:'Rain'};
-const WXS = {status:'example', source:null, lat:null, lng:null, place:null, at:null, now:null, err:''};
+const WXS = {status:'example', source:null, lat:null, lng:null, place:null, at:null, now:null, err:'', errKind:''};
 const skyOf = c => c == null ? 'partly' : c <= 1 ? 'sun' : c === 2 ? 'partly' : ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) ? 'rain' : 'cloud';
 function wxApply(d){
   const dd = d && d.daily; if (!dd || !Array.isArray(dd.time) || !dd.time.length) throw new Error('no data');
@@ -1215,14 +1217,46 @@ async function wxFetch(lat, lng, source, placeP){
   scheduleRender();
 }
 function wxFarm(){ const c = S.farm && S.farm.center; if (c && num(c.lat) != null && num(c.lng) != null) wxFetch(+c.lat, +c.lng, 'farm'); }
-function wxLocate(silent){
+async function wxLocate(silent){
   if (!navigator.geolocation) { WXS.err = 'This browser cannot share location. Showing the farm location instead.'; wxFarm(); return; }
-  WXS.status = 'locating'; WXS.err = ''; if (!silent) scheduleRender();
+  if (!silent && navigator.permissions) {
+    try { const st = await navigator.permissions.query({name:'geolocation'}); if (st.state === 'denied') { WXS.status = WXS.at ? 'live' : 'example'; WXS.errKind = 'denied'; WXS.err = 'Location is blocked for this app.'; scheduleRender(); openLocHelp('denied'); return; } } catch (_) {}
+  }
+  WXS.status = 'locating'; WXS.err = ''; WXS.errKind = ''; if (!silent) scheduleRender();
   navigator.geolocation.getCurrentPosition(p => { const la = p.coords.latitude, ln = p.coords.longitude; wxFetch(la, ln, 'gps', wxPlace(la, ln)); }, err => {
     WXS.status = WXS.at ? 'live' : 'example';
-    WXS.err = err && err.code === 1 ? 'Location was denied. Use the farm location instead, or allow location for this site in your browser settings and try again.' : 'Could not find your location. Try again, or use the farm location.';
+    const c = err && err.code;
+    WXS.errKind = c === 1 ? 'denied' : c === 2 ? 'off' : 'slow';
+    WXS.err = c === 1 ? 'Location was denied, so the app cannot show the weather where you are.' : c === 2 ? 'Your phone did not give a location. Location may be switched off.' : 'Finding your location took too long. Try again, ideally outside.';
     scheduleRender();
   }, {enableHighAccuracy:false, timeout:20000, maximumAge:silent ? 10 * 60 * 1000 : 0});
+}
+function openLocHelp(kind){
+  const ua = navigator.userAgent || ''; const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); const android = /Android/.test(ua);
+  const installed = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  const host = esc(location.host || 'this site');
+  const steps = android ? [
+      'Turn on <b>Location</b>: swipe down from the top of the screen and tap <b>Location</b> so it is on.',
+      installed ? `Open <b>Chrome</b> → <b>⋮</b> → <b>Settings</b> → <b>Site settings</b> → <b>Location</b>. Find <b>${host}</b> and choose <b>Allow</b>.`
+                : `Tap the icon to the left of the web address, then <b>Permissions</b> → turn <b>Location</b> on. (Or Chrome <b>⋮</b> → <b>Settings</b> → <b>Site settings</b> → <b>Location</b> → <b>${host}</b> → <b>Allow</b>.)`,
+      'For a faster, more accurate fix, turn on <b>Google Location Accuracy</b>: phone <b>Settings</b> → <b>Location</b> → <b>Location services</b>.',
+      'Come back here and tap <b>Try again</b>.']
+    : ios ? [
+      'Open the <b>Settings</b> app → <b>Privacy &amp; Security</b> → <b>Location Services</b> and make sure it is on.',
+      'On the same screen, tap <b>Safari Websites</b> (or <b>Chrome</b> if you use Chrome) and choose <b>While Using the App</b>.',
+      'Back in the browser, open the page settings in the address bar (<b>aA</b> or <b>⋯</b>) → <b>Website Settings</b> → <b>Location</b> → <b>Allow</b>.',
+      'Come back here and tap <b>Try again</b>.']
+    : [`Click the icon to the left of the web address (<b>${host}</b>) and set <b>Location</b> to <b>Allow</b>.`,
+      'Make sure location is switched on in your computer’s privacy settings.',
+      'Tap <b>Try again</b>.'];
+  const off = kind === 'off';
+  const intro = off ? 'Your phone did not give a location. Usually this means Location is switched off.'
+    : 'Location is blocked for SmartAgro, so your phone will not ask again by itself. A website cannot open your phone’s settings for you, so here is where to switch it on:';
+  openSheet(`${sheetHead(off ? 'Turn on your location' : 'Allow location for SmartAgro', 'Weather')}
+    <p>${intro}</p>
+    <ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
+    <div class="btn-row"><button class="btn" type="button" data-act="wx-retry">${icon('pin', 18)}Try again</button>${S.farm && S.farm.center ? '<button class="btn btn-2" type="button" data-act="wx-farm-close">Use farm location</button>' : ''}</div>
+    <p class="hint">Your location is only used to get the weather where you are.</p>`, {kind:'lochelp'});
 }
 function wxRefresh(){ if (WXS.source === 'farm') wxFarm(); else wxLocate(); }
 function wxRestore(){
@@ -1251,7 +1285,7 @@ function weatherPanel(){
     <div class="wx-now">${icon(sky, 46)}<div class="c"><b>${now ? NOW_SKY[sky] : SKY[sky]}</b><span>${now ? 'Now' : 'Today'} · ${where}</span></div><div class="t">${now ? now.t : t.hi}°</div><div class="wx-rain"><b>${t.rain}%</b>rain</div></div>
     <div class="wx-week">${WX.map((d, i) => { const dd = d.date ? toDate(d.date) : new Date(TODAY.getTime() + i * 86400000); return `<div><span>${i ? DAYS[dd.getDay()] : 'Today'}</span>${icon(d.sky, 20)}<span class="hi">${d.hi}°</span><span class="lo">${d.lo}°</span><span class="pr">${d.rain}%</span></div>`; }).join('')}</div>
     ${wa.map(a => `<div class="wx-alert tone-${a.tone}">${icon(a.tone === 'warn' ? 'alert' : 'rain', 18)}<span>${esc(a.text)}</span></div>`).join('')}
-    ${WXS.err ? `<p class="wx-err" role="status">${icon('info', 16)}<span>${esc(WXS.err)}</span></p>` : ''}
+    ${WXS.err ? `<p class="wx-err" role="status">${icon('info', 16)}<span>${esc(WXS.err)}${WXS.errKind === 'denied' || WXS.errKind === 'off' ? ` <button type="button" class="link wx-link" data-act="wx-help">${WXS.errKind === 'off' ? 'How to turn on location' : 'How to allow location'}</button>` : ''}</span></p>` : ''}
     <div class="wx-actions">${acts}</div>
     ${!busy && !(live && WXS.source === 'gps') ? '<p class="wx-note">Your phone will ask you to allow or deny. Your location is only used to get your weather.</p>' : ''}
     <p class="hint">${live ? `Live forecast for ${WXS.source === 'gps' ? esc(WXS.place || 'your current location') : 'the farm'} · updated ${esc(upd)} · Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)` : 'Example forecast. Tap “Use my current location” to see the weather where you are.'}</p>
@@ -2676,7 +2710,7 @@ const ACTIONS = {
   'remove-demo-no':() => { S.confirmRemove = false; const b = $('#demo-box'); if (b) b.innerHTML = demoBox(); },
   'remove-demo-yes':() => removeDemo()
 };
-Object.assign(ACTIONS, {'wx-locate':() => wxLocate(), 'wx-farm':() => wxFarm(), 'wx-refresh':() => wxRefresh(), signin:() => showWelcome(), 'menu-tab':el => { closeSheet(); S.tab = el.dataset.tab; S.mapSel = null; render(); window.scrollTo(0, 0); }});
+Object.assign(ACTIONS, {'wx-locate':() => wxLocate(), 'wx-farm':() => wxFarm(), 'wx-refresh':() => wxRefresh(), signin:() => showWelcome(), 'menu-tab':el => { closeSheet(); S.tab = el.dataset.tab; S.mapSel = null; render(); window.scrollTo(0, 0); }, 'wx-help':() => openLocHelp(WXS.errKind || 'denied'), 'wx-retry':() => { closeSheet(); wxLocate(); }, 'wx-farm-close':() => { closeSheet(); wxFarm(); }});
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   if (el.closest('svg[data-map]')) return;
