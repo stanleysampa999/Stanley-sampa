@@ -353,6 +353,14 @@ legend{padding:0}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.swipe{scroll-behavior:auto}}
 .install-chip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;font-size:15px;background:var(--maize);color:var(--maize-ink);box-shadow:var(--shadow)}
 body.obs .install-chip{display:none}
+.wx-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.wx-btn{background:var(--brand-btn);color:var(--brand-btn-ink)}
+.wx .wx-link{color:inherit;padding:6px 0}
+.wx-busy{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
+.wx-err{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700}
+.wx-err svg{flex:none;margin-top:2px}
+.btn[disabled] svg{opacity:.8}
+.inp:disabled{background:var(--surface-2);cursor:not-allowed}
 
 /* Ag Observatory: wide, desktop-first dashboard on the same records */
 :root{ --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; }
@@ -703,8 +711,8 @@ const LESSONS = [
     'Roots and ground cover hold the soil in place during heavy rain.',
     'Track the change with a soil sample from the same spot every 2 to 3 years.']}
 ];
-/* Example forecast (labelled in the UI). The Android app pulls this from the Weather API. */
-const WX = [{hi:33,lo:17,rain:10,sky:'sun'},{hi:34,lo:18,rain:10,sky:'sun'},{hi:35,lo:19,rain:15,sky:'sun'},{hi:33,lo:19,rain:35,sky:'partly'},{hi:31,lo:18,rain:55,sky:'rain'},{hi:30,lo:18,rain:40,sky:'cloud'},{hi:32,lo:18,rain:20,sky:'partly'}];
+/* Example forecast until the user shares a location; then live data from Open-Meteo. */
+let WX = [{hi:33,lo:17,rain:10,sky:'sun'},{hi:34,lo:18,rain:10,sky:'sun'},{hi:35,lo:19,rain:15,sky:'sun'},{hi:33,lo:19,rain:35,sky:'partly'},{hi:31,lo:18,rain:55,sky:'rain'},{hi:30,lo:18,rain:40,sky:'cloud'},{hi:32,lo:18,rain:20,sky:'partly'}];
 const SKY = {sun:'Sunny and dry', partly:'Partly cloudy', cloud:'Cloudy', rain:'Showers likely'};
 
 /* ---------- state ---------- */
@@ -907,7 +915,7 @@ function polyArea(P, poly){ const pts = (poly || []).map(p => P.fwd(p.lat, p.lng
 function wxAlerts(){
   const out = []; const hot = WX.reduce((m, d) => Math.max(m, d.hi), 0); const wet = WX.findIndex(d => d.rain >= 50);
   if (hot >= 34) out.push({tone:'warn', text:`Hot days ahead, up to ${hot}°C. Water young trees early morning or evening and mulch around the base.`});
-  if (wet >= 0) { const d = new Date(TODAY); d.setDate(d.getDate() + wet); out.push({tone:'due', text:`First showers possible on ${DAYS[d.getDay()]}. Get Musangu planting holes and seedlings ready.`}); }
+  if (wet >= 0) { const d = new Date(TODAY); d.setDate(d.getDate() + wet); const mo = TODAY.getMonth() + 1; out.push({tone:'due', text:`Rain likely on ${wet ? DAYS[d.getDay()] : 'today'} (${WX[wet].rain}%).` + (mo >= 10 && mo <= 12 ? ' Get Musangu planting holes and seedlings ready.' : mo <= 3 ? ' Plan weeding, top-dressing and spraying around it.' : ' Cover harvested grain and keep it dry.')}); }
   return out;
 }
 const weekNo = () => { const d = new Date(TODAY); d.setHours(0, 0, 0, 0); return `${d.getFullYear()}w${Math.ceil(((d - new Date(d.getFullYear(), 0, 1)) / 86400000 + 1) / 7)}`; };
@@ -924,7 +932,7 @@ function alerts(){
     if (!isDead(t) && (!st.lastAt || daysSince(st.lastAt) > 90)) out.push({key:`due-${t.id}-${st.lastAt || 'never'}`, type:'Check due', tone:'due', icon:'clock', title:`${treeName(t)} is due for a check`, text:st.lastAt ? `Last checked ${ago(st.lastAt)}` : 'Not checked yet', kind:'due', id:t.id});
   }
   cropAlerts(out); herdAlerts(out);
-  wxAlerts().filter(a => a.tone === 'warn').forEach(a => out.push({key:`wx-heat-${weekNo()}`, type:'Weather', tone:'warn', icon:'sun', title:'Heat warning this week', text:a.text, kind:'weather', id:'wx', example:true}));
+  wxAlerts().filter(a => a.tone === 'warn').forEach(a => out.push({key:`wx-heat-${weekNo()}`, type:'Weather', tone:'warn', icon:'sun', title:'Heat warning this week', text:a.text, kind:'weather', id:'wx', example:WXS.status !== 'live'}));
   const answered = new Set(S.replies.map(r => r.postId));
   for (const p of S.posts) if (p.kind !== 'tip' && !answered.has(p.id)) out.push({key:`post-${p.id}`, type:'Community', tone:'due', icon:'comm', title:p.kind === 'expert' ? 'Question waiting for an expert' : 'A question is waiting for an answer', text:p.title, kind:'post', id:p.id});
   return out.filter(a => !res.has(a.key)).sort((a, b) => ({bad:0, warn:1, due:2}[a.tone] - {bad:0, warn:1, due:2}[b.tone]));
@@ -1125,14 +1133,84 @@ const monthsLabel = ms => { if (ms.length === 1) return MONTHS[ms[0] - 1]; const
 const sheetHead = (title, eyebrow) => `<div class="sheet-head"><div>${eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : ''}<h2 tabindex="-1">${title}</h2></div><button class="icon-btn plain" type="button" data-act="close-sheet" aria-label="Close">${icon('close')}</button></div>`;
 const opt = (v, label, sel) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(label)}</option>`;
 const alertRow = a => `<button class="row" data-act="open-alert" data-key="${esc(a.key)}"><span class="ico tone-${a.tone}">${icon(a.icon, 19)}</span><span class="row-main"><span class="row-title">${esc(a.title)}</span><span class="row-sub">${esc(a.type)} · ${esc(a.text)}</span></span>${icon('chev', 18)}</button>`;
+/* ---------- live weather (Open-Meteo, data CC BY 4.0) ---------- */
+ICONS.pin = '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>';
+ICONS.lock = '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>';
+const WXK = 'smartagro.weather.v1';
+const WXS = {status:'example', source:null, lat:null, lng:null, at:null, now:null, err:''};
+const skyOf = c => c == null ? 'partly' : c <= 1 ? 'sun' : c === 2 ? 'partly' : ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) ? 'rain' : 'cloud';
+function wxApply(d){
+  const dd = d && d.daily; if (!dd || !Array.isArray(dd.time) || !dd.time.length) throw new Error('no data');
+  const days = dd.time.map((t, i) => ({date:t, hi:Math.round(dd.temperature_2m_max[i]), lo:Math.round(dd.temperature_2m_min[i]), rain:Math.round(((dd.precipitation_probability_max || [])[i]) ?? 0), sky:skyOf((dd.weather_code || [])[i])}));
+  const k = days.findIndex(x => x.date >= ymd(TODAY)); if (k < 0) throw new Error('old data');
+  WX = days.slice(k, k + 7);
+  WXS.now = k === 0 && d.current && d.current.temperature_2m != null ? {t:Math.round(d.current.temperature_2m), sky:skyOf(d.current.weather_code)} : null;
+}
+async function wxFetch(lat, lng, source){
+  WXS.status = 'loading'; WXS.err = ''; scheduleRender();
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=8`;
+  try {
+    const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json(); wxApply(d);
+    Object.assign(WXS, {status:'live', source, lat, lng, at:new Date().toISOString(), err:''});
+    try { localStorage.setItem(WXK, JSON.stringify({source, lat, lng, at:WXS.at, data:d})); } catch (_) {}
+  } catch (e) {
+    WXS.status = WXS.at ? 'live' : 'example';
+    WXS.err = !navigator.onLine ? (WXS.at ? 'No network. Showing the last forecast saved on this phone.' : 'No network right now. Connect and try again.') : 'The weather service did not answer. Try again in a moment.';
+  }
+  scheduleRender();
+}
+function wxFarm(){ const c = S.farm && S.farm.center; if (c && num(c.lat) != null && num(c.lng) != null) wxFetch(+c.lat, +c.lng, 'farm'); }
+function wxLocate(silent){
+  if (!navigator.geolocation) { WXS.err = 'This browser cannot share location. Showing the farm location instead.'; wxFarm(); return; }
+  WXS.status = 'locating'; WXS.err = ''; if (!silent) scheduleRender();
+  navigator.geolocation.getCurrentPosition(p => wxFetch(p.coords.latitude, p.coords.longitude, 'gps'), err => {
+    WXS.status = WXS.at ? 'live' : 'example';
+    WXS.err = err && err.code === 1 ? 'Location was not allowed. Use the farm location instead, or allow location for this site in your browser settings.' : 'Could not find your location. Try again, or use the farm location.';
+    scheduleRender();
+  }, {enableHighAccuracy:false, timeout:15000, maximumAge:30 * 60 * 1000});
+}
+function wxRefresh(){ if (WXS.source === 'farm') wxFarm(); else wxLocate(); }
+function wxRestore(){
+  let c = null; try { c = JSON.parse(localStorage.getItem(WXK) || 'null'); } catch (_) {}
+  if (!c || c.lat == null) return;
+  if (c.data) { try { wxApply(c.data); Object.assign(WXS, {status:'live', source:c.source, lat:c.lat, lng:c.lng, at:c.at}); } catch (_) {} }
+  const stale = WXS.status !== 'live' || !c.at || (Date.now() - new Date(c.at).getTime()) > 3 * 3600 * 1000;
+  if (!stale || !navigator.onLine) return;
+  const refetch = () => wxFetch(+c.lat, +c.lng, c.source);
+  if (c.source === 'gps' && navigator.permissions && navigator.geolocation) navigator.permissions.query({name:'geolocation'}).then(p => { if (p.state === 'granted') wxLocate(true); else refetch(); }).catch(refetch);
+  else refetch();
+}
 function weatherPanel(){
-  const t = WX[0]; const wa = wxAlerts();
-  return `<section class="wx" aria-label="Weather">
-    <div class="wx-now">${icon(t.sky, 46)}<div class="c"><b>${SKY[t.sky]}</b><span>Today · ${esc((S.farm && S.farm.district) || 'Your area')}</span></div><div class="t">${t.hi}°</div><div class="wx-rain"><b>${t.rain}%</b>rain</div></div>
-    <div class="wx-week">${WX.map((d, i) => { const dd = new Date(TODAY); dd.setDate(dd.getDate() + i); return `<div><span>${i ? DAYS[dd.getDay()] : 'Today'}</span>${icon(d.sky, 20)}<span class="hi">${d.hi}°</span><span class="lo">${d.lo}°</span><span class="pr">${d.rain}%</span></div>`; }).join('')}</div>
+  const live = WXS.status === 'live' && WX.length > 0; const t = WX[0] || {hi:'—', lo:'—', rain:0, sky:'partly'}; const wa = wxAlerts();
+  const now = live && WXS.now ? WXS.now : null; const sky = now ? now.sky : t.sky;
+  const where = !live ? `${esc((S.farm && S.farm.district) || 'Your area')} · example` : WXS.source === 'gps' ? 'Your location' : `${esc((S.farm && S.farm.name) || 'Farm')} location`;
+  const busy = WXS.status === 'loading' || WXS.status === 'locating';
+  const hasFarm = !!(S.farm && S.farm.center);
+  const upd = WXS.at ? new Date(WXS.at).toLocaleString([], {weekday:'short', hour:'2-digit', minute:'2-digit'}) : '';
+  const acts = busy ? `<span class="wx-busy"><span class="spin"></span>${WXS.status === 'locating' ? 'Finding your location…' : 'Getting the forecast…'}</span>`
+    : live ? `<button type="button" class="btn btn-sm wx-btn" data-act="wx-refresh">${icon('sync', 16)}Update</button>${WXS.source === 'gps' && hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : WXS.source === 'farm' ? '<button type="button" class="link wx-link" data-act="wx-locate">Use my location</button>' : ''}`
+    : `<button type="button" class="btn btn-sm wx-btn" data-act="wx-locate">${icon('pin', 16)}Use my location</button>${hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : ''}`;
+  return `<section class="wx" aria-label="Weather" aria-busy="${busy}">
+    <div class="wx-now">${icon(sky, 46)}<div class="c"><b>${SKY[sky]}</b><span>${now ? 'Now' : 'Today'} · ${where}</span></div><div class="t">${now ? now.t : t.hi}°</div><div class="wx-rain"><b>${t.rain}%</b>rain</div></div>
+    <div class="wx-week">${WX.map((d, i) => { const dd = d.date ? toDate(d.date) : new Date(TODAY.getTime() + i * 86400000); return `<div><span>${i ? DAYS[dd.getDay()] : 'Today'}</span>${icon(d.sky, 20)}<span class="hi">${d.hi}°</span><span class="lo">${d.lo}°</span><span class="pr">${d.rain}%</span></div>`; }).join('')}</div>
     ${wa.map(a => `<div class="wx-alert tone-${a.tone}">${icon(a.tone === 'warn' ? 'alert' : 'rain', 18)}<span>${esc(a.text)}</span></div>`).join('')}
-    <p class="hint">Example forecast. The Android app shows live data from the Weather API.</p>
+    ${WXS.err ? `<p class="wx-err" role="status">${icon('info', 16)}<span>${esc(WXS.err)}</span></p>` : ''}
+    <div class="wx-actions">${acts}</div>
+    <p class="hint">${live ? `Live forecast · updated ${esc(upd)} · Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)` : 'Example forecast. Tap “Use my location” to see the weather where you are.'}</p>
   </section>`;
+}
+/* ---------- member sign-in (placeholder until accounts are built) ---------- */
+function openSignin(){
+  openSheet(`${sheetHead('Member sign-in', 'Coming soon')}
+    <div class="note">${icon('info', 20)}<p>Member accounts are coming in the next version of SmartAgro. Members will sign in to keep their records safe, use them on any phone, and share them with the cooperative. For now, everything you add is saved on this device.</p></div>
+    <div class="form card" aria-disabled="true">
+      <div class="fld"><label class="lbl" for="si-id">Phone number or email</label><input class="inp" id="si-id" type="text" autocomplete="username" disabled></div>
+      <div class="fld"><label class="lbl" for="si-pw">Password</label><input class="inp" id="si-pw" type="password" autocomplete="current-password" disabled></div>
+      <button class="btn" type="button" disabled>${icon('lock', 18)}Sign in</button>
+      <p class="hint" style="text-align:center">New members will create an account here too.</p>
+    </div>
+    <button class="btn btn-2" type="button" data-act="close-sheet">Continue without signing in</button>`, {kind:'signin'});
 }
 
 /* ---------- views ---------- */
@@ -1296,7 +1374,7 @@ function openMenu(){
     <div class="list">
       <button class="row" data-act="home">${icon('home')}<span class="row-main"><span class="row-title">Dashboard</span></span>${icon('chev', 18)}</button>
       <button class="row" data-act="obs">${icon('obs')}<span class="row-main"><span class="row-title">Ag Observatory</span><span class="row-sub">Every member farm’s trees on one dashboard</span></span>${icon('chev', 18)}</button>
-      <div class="row">${icon('user')}<span class="row-main"><span class="row-title">Profile</span><span class="row-sub">${S.mode === 'local' ? 'Not signed in. Records stay on this device.' : esc(S.meName || 'Signed in')}${S.canEdit ? ' · editor' : S.canWrite ? ' · can add records' : ' · view only'}</span></span></div>
+      <button class="row" data-act="signin">${icon('user')}<span class="row-main"><span class="row-title">Sign in <span class="tag-p2">Coming soon</span></span><span class="row-sub">Member accounts are on the way. Records stay on this device for now.</span></span>${icon('chev', 18)}</button>
       <button class="row" data-act="sync-log">${icon('sync')}<span class="row-main"><span class="row-title">Sync log</span><span class="row-sub">Which forms are pending or completed</span></span>${icon('chev', 18)}</button>
       <button class="row" data-act="settings">${icon('gear')}<span class="row-main"><span class="row-title">Settings</span><span class="row-sub">Farm details, soil thresholds, ODK/KoBo sync</span></span>${icon('chev', 18)}</button>
     </div>
@@ -1512,6 +1590,7 @@ function openSettings(){
   const tnum = (name, v) => `<input class="inp mono" name="${name}" inputmode="decimal" value="${v}" aria-label="${name}">`;
   const modeText = S.mode === 'shared' ? (S.canWrite ? 'Shared cooperative records. Everyone with access sees the same crops, trees, livestock and questions.' : 'Shared cooperative records. You can view them but not change them.') : 'Records are saved on this device only. This public version comes with an example farm. Your own records stay on your phone or computer.';
   openSheet(`${sheetHead('Settings', 'SmartAgro')}
+    <section class="sec"><h3 style="font-size:18px;display:flex;gap:8px;align-items:center">Member account <span class="tag-p2">Coming soon</span></h3><div class="card" style="display:flex;flex-direction:column;gap:10px"><p>Not signed in. Member sign-in will sync your records across phones and with the cooperative.</p><button class="btn btn-2" type="button" data-act="signin">${icon('user', 18)}Sign in</button></div></section>
     <section class="sec"><h3 style="font-size:18px">ODK/KoBo synchronisation</h3><div class="card" style="display:flex;flex-direction:column;gap:10px">
       <p>${modeText}</p>
       <dl class="facts"><dt>Forms</dt><dd class="mono">${Object.values(FORMS).filter(f => f !== FORMS.soil).join(', ')}</dd><dt>Auto-sync</dt><dd>When the phone has network</dd><dt>Pending now</dt><dd>${S.pending}</dd><dt>farm_id</dt><dd class="mono">${esc(farmCode())}</dd></dl>
@@ -2538,6 +2617,7 @@ const ACTIONS = {
   'remove-demo-no':() => { S.confirmRemove = false; const b = $('#demo-box'); if (b) b.innerHTML = demoBox(); },
   'remove-demo-yes':() => removeDemo()
 };
+Object.assign(ACTIONS, {'wx-locate':() => wxLocate(), 'wx-farm':() => wxFarm(), 'wx-refresh':() => wxRefresh(), signin:() => openSignin()});
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   if (el.closest('svg[data-map]')) return;
@@ -2602,6 +2682,7 @@ const installChip = document.createElement('button'); installChip.type = 'button
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installChip.hidden = false; });
 installChip.addEventListener('click', async () => { if (!installEvt) return; installChip.hidden = true; installEvt.prompt(); try { await installEvt.userChoice; } catch (_) {} installEvt = null; });
 window.addEventListener('appinstalled', () => { installChip.hidden = true; installEvt = null; toast('SmartAgro is on your home screen.'); });
+wxRestore();
 if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 boot();
 })();
