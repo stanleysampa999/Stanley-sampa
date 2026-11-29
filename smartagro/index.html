@@ -382,6 +382,7 @@ body.obs .install-chip{display:none}
 .wx .wx-link{color:inherit;padding:6px 0}
 .wx-busy{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
 .wx-err{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700}
+.wx-note{font-size:13px;opacity:.85;margin-top:-4px}
 .wx-err svg{flex:none;margin-top:2px}
 .btn[disabled] svg{opacity:.8}
 .inp:disabled{background:var(--surface-2);cursor:not-allowed}
@@ -1185,7 +1186,7 @@ ICONS.pin = '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z
 ICONS.lock = '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>';
 const WXK = 'smartagro.weather.v1';
 const NOW_SKY = {sun:'Clear', partly:'Partly cloudy', cloud:'Cloudy', rain:'Rain'};
-const WXS = {status:'example', source:null, lat:null, lng:null, at:null, now:null, err:''};
+const WXS = {status:'example', source:null, lat:null, lng:null, place:null, at:null, now:null, err:''};
 const skyOf = c => c == null ? 'partly' : c <= 1 ? 'sun' : c === 2 ? 'partly' : ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) ? 'rain' : 'cloud';
 function wxApply(d){
   const dd = d && d.daily; if (!dd || !Array.isArray(dd.time) || !dd.time.length) throw new Error('no data');
@@ -1194,14 +1195,19 @@ function wxApply(d){
   WX = days.slice(k, k + 7);
   WXS.now = k === 0 && d.current && d.current.temperature_2m != null ? {t:Math.round(d.current.temperature_2m), sky:skyOf(d.current.weather_code)} : null;
 }
-async function wxFetch(lat, lng, source){
+async function wxPlace(lat, lng){
+  /* BigDataCloud free client-side reverse geocoding: only for a fresh fix from this device, never for stored coordinates */
+  try { const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}&localityLanguage=en`); if (!r.ok) return null; const d = await r.json(); return d.city || d.locality || d.principalSubdivision || null; } catch (_) { return null; }
+}
+async function wxFetch(lat, lng, source, placeP){
   WXS.status = 'loading'; WXS.err = ''; scheduleRender();
   const u = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=8`;
   try {
     const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json(); wxApply(d);
-    Object.assign(WXS, {status:'live', source, lat, lng, at:new Date().toISOString(), err:''});
-    try { localStorage.setItem(WXK, JSON.stringify({source, lat, lng, at:WXS.at, data:d})); } catch (_) {}
+    const place = placeP ? await placeP : null;
+    Object.assign(WXS, {status:'live', source, lat, lng, place, at:new Date().toISOString(), err:''});
+    try { localStorage.setItem(WXK, JSON.stringify({source, lat, lng, place, at:WXS.at, data:d})); } catch (_) {}
   } catch (e) {
     WXS.status = WXS.at ? 'live' : 'example';
     WXS.err = !navigator.onLine ? (WXS.at ? 'No network. Showing the last forecast saved on this phone.' : 'No network right now. Connect and try again.') : 'The weather service did not answer. Try again in a moment.';
@@ -1212,40 +1218,43 @@ function wxFarm(){ const c = S.farm && S.farm.center; if (c && num(c.lat) != nul
 function wxLocate(silent){
   if (!navigator.geolocation) { WXS.err = 'This browser cannot share location. Showing the farm location instead.'; wxFarm(); return; }
   WXS.status = 'locating'; WXS.err = ''; if (!silent) scheduleRender();
-  navigator.geolocation.getCurrentPosition(p => wxFetch(p.coords.latitude, p.coords.longitude, 'gps'), err => {
+  navigator.geolocation.getCurrentPosition(p => { const la = p.coords.latitude, ln = p.coords.longitude; wxFetch(la, ln, 'gps', wxPlace(la, ln)); }, err => {
     WXS.status = WXS.at ? 'live' : 'example';
-    WXS.err = err && err.code === 1 ? 'Location was not allowed. Use the farm location instead, or allow location for this site in your browser settings.' : 'Could not find your location. Try again, or use the farm location.';
+    WXS.err = err && err.code === 1 ? 'Location was denied. Use the farm location instead, or allow location for this site in your browser settings and try again.' : 'Could not find your location. Try again, or use the farm location.';
     scheduleRender();
-  }, {enableHighAccuracy:false, timeout:15000, maximumAge:30 * 60 * 1000});
+  }, {enableHighAccuracy:false, timeout:20000, maximumAge:silent ? 10 * 60 * 1000 : 0});
 }
 function wxRefresh(){ if (WXS.source === 'farm') wxFarm(); else wxLocate(); }
 function wxRestore(){
   let c = null; try { c = JSON.parse(localStorage.getItem(WXK) || 'null'); } catch (_) {}
   if (!c || c.lat == null) return;
-  if (c.data) { try { wxApply(c.data); Object.assign(WXS, {status:'live', source:c.source, lat:c.lat, lng:c.lng, at:c.at}); } catch (_) {} }
-  const stale = WXS.status !== 'live' || !c.at || (Date.now() - new Date(c.at).getTime()) > 3 * 3600 * 1000;
+  if (c.data) { try { wxApply(c.data); Object.assign(WXS, {status:'live', source:c.source, lat:c.lat, lng:c.lng, place:c.place || null, at:c.at}); } catch (_) {} }
+  const age = c.at ? Date.now() - new Date(c.at).getTime() : Infinity;
+  const stale = WXS.status !== 'live' || age > (c.source === 'gps' ? 30 * 60 * 1000 : 3 * 3600 * 1000);
   if (!stale || !navigator.onLine) return;
-  const refetch = () => wxFetch(+c.lat, +c.lng, c.source);
+  const refetch = () => wxFetch(+c.lat, +c.lng, c.source, Promise.resolve(c.place || null));
   if (c.source === 'gps' && navigator.permissions && navigator.geolocation) navigator.permissions.query({name:'geolocation'}).then(p => { if (p.state === 'granted') wxLocate(true); else refetch(); }).catch(refetch);
   else refetch();
 }
 function weatherPanel(){
   const live = WXS.status === 'live' && WX.length > 0; const t = WX[0] || {hi:'—', lo:'—', rain:0, sky:'partly'}; const wa = wxAlerts();
   const now = live && WXS.now ? WXS.now : null; const sky = now ? now.sky : t.sky;
-  const where = !live ? `${esc((S.farm && S.farm.district) || 'Your area')} · example` : WXS.source === 'gps' ? 'Your location' : `${esc((S.farm && S.farm.name) || 'Farm')} location`;
+  const where = !live ? `${esc((S.farm && S.farm.district) || 'Your area')} · example` : WXS.source === 'gps' ? esc(WXS.place || 'Your current location') : `${esc((S.farm && S.farm.name) || 'Farm')} location`;
   const busy = WXS.status === 'loading' || WXS.status === 'locating';
   const hasFarm = !!(S.farm && S.farm.center);
   const upd = WXS.at ? new Date(WXS.at).toLocaleString([], {weekday:'short', hour:'2-digit', minute:'2-digit'}) : '';
   const acts = busy ? `<span class="wx-busy"><span class="spin"></span>${WXS.status === 'locating' ? 'Finding your location…' : 'Getting the forecast…'}</span>`
-    : live ? `<button type="button" class="btn btn-sm wx-btn" data-act="wx-refresh">${icon('sync', 16)}Update</button>${WXS.source === 'gps' && hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : WXS.source === 'farm' ? '<button type="button" class="link wx-link" data-act="wx-locate">Use my location</button>' : ''}`
-    : `<button type="button" class="btn btn-sm wx-btn" data-act="wx-locate">${icon('pin', 16)}Use my location</button>${hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : ''}`;
+    : live && WXS.source === 'gps' ? `<button type="button" class="btn btn-sm wx-btn" data-act="wx-locate">${icon('pin', 16)}Update to current location</button>${hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : ''}`
+    : live ? `<button type="button" class="btn btn-sm wx-btn" data-act="wx-locate">${icon('pin', 16)}Use my current location</button><button type="button" class="link wx-link" data-act="wx-refresh">Update farm forecast</button>`
+    : `<button type="button" class="btn btn-sm wx-btn" data-act="wx-locate">${icon('pin', 16)}Use my current location</button>${hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : ''}`;
   return `<section class="wx" aria-label="Weather" aria-busy="${busy}">
     <div class="wx-now">${icon(sky, 46)}<div class="c"><b>${now ? NOW_SKY[sky] : SKY[sky]}</b><span>${now ? 'Now' : 'Today'} · ${where}</span></div><div class="t">${now ? now.t : t.hi}°</div><div class="wx-rain"><b>${t.rain}%</b>rain</div></div>
     <div class="wx-week">${WX.map((d, i) => { const dd = d.date ? toDate(d.date) : new Date(TODAY.getTime() + i * 86400000); return `<div><span>${i ? DAYS[dd.getDay()] : 'Today'}</span>${icon(d.sky, 20)}<span class="hi">${d.hi}°</span><span class="lo">${d.lo}°</span><span class="pr">${d.rain}%</span></div>`; }).join('')}</div>
     ${wa.map(a => `<div class="wx-alert tone-${a.tone}">${icon(a.tone === 'warn' ? 'alert' : 'rain', 18)}<span>${esc(a.text)}</span></div>`).join('')}
     ${WXS.err ? `<p class="wx-err" role="status">${icon('info', 16)}<span>${esc(WXS.err)}</span></p>` : ''}
     <div class="wx-actions">${acts}</div>
-    <p class="hint">${live ? `Live forecast · updated ${esc(upd)} · Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)` : 'Example forecast. Tap “Use my location” to see the weather where you are.'}</p>
+    ${!busy && !(live && WXS.source === 'gps') ? '<p class="wx-note">Your phone will ask you to allow or deny. Your location is only used to get your weather.</p>' : ''}
+    <p class="hint">${live ? `Live forecast for ${WXS.source === 'gps' ? esc(WXS.place || 'your current location') : 'the farm'} · updated ${esc(upd)} · Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)` : 'Example forecast. Tap “Use my current location” to see the weather where you are.'}</p>
   </section>`;
 }
 /* ---------- member sign-in (placeholder until accounts are built) ---------- */
