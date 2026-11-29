@@ -915,7 +915,7 @@ function polyArea(P, poly){ const pts = (poly || []).map(p => P.fwd(p.lat, p.lng
 function wxAlerts(){
   const out = []; const hot = WX.reduce((m, d) => Math.max(m, d.hi), 0); const wet = WX.findIndex(d => d.rain >= 50);
   if (hot >= 34) out.push({tone:'warn', text:`Hot days ahead, up to ${hot}°C. Water young trees early morning or evening and mulch around the base.`});
-  if (wet >= 0) { const d = new Date(TODAY); d.setDate(d.getDate() + wet); const mo = TODAY.getMonth() + 1; out.push({tone:'due', text:`Rain likely on ${wet ? DAYS[d.getDay()] : 'today'} (${WX[wet].rain}%).` + (mo >= 10 && mo <= 12 ? ' Get Musangu planting holes and seedlings ready.' : mo <= 3 ? ' Plan weeding, top-dressing and spraying around it.' : ' Cover harvested grain and keep it dry.')}); }
+  if (wet >= 0) { const d = new Date(TODAY); d.setDate(d.getDate() + wet); const mo = TODAY.getMonth() + 1; out.push({tone:'due', text:`Rain likely ${wet ? 'on ' + DAYS[d.getDay()] : 'today'} (${WX[wet].rain}%).` + (mo >= 10 && mo <= 12 ? ' Get Musangu planting holes and seedlings ready.' : mo <= 3 ? ' Plan weeding, top-dressing and spraying around it.' : ' Cover harvested grain and keep it dry.')}); }
   return out;
 }
 const weekNo = () => { const d = new Date(TODAY); d.setHours(0, 0, 0, 0); return `${d.getFullYear()}w${Math.ceil(((d - new Date(d.getFullYear(), 0, 1)) / 86400000 + 1) / 7)}`; };
@@ -1137,6 +1137,7 @@ const alertRow = a => `<button class="row" data-act="open-alert" data-key="${esc
 ICONS.pin = '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>';
 ICONS.lock = '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>';
 const WXK = 'smartagro.weather.v1';
+const NOW_SKY = {sun:'Clear', partly:'Partly cloudy', cloud:'Cloudy', rain:'Rain'};
 const WXS = {status:'example', source:null, lat:null, lng:null, at:null, now:null, err:''};
 const skyOf = c => c == null ? 'partly' : c <= 1 ? 'sun' : c === 2 ? 'partly' : ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) ? 'rain' : 'cloud';
 function wxApply(d){
@@ -1192,7 +1193,7 @@ function weatherPanel(){
     : live ? `<button type="button" class="btn btn-sm wx-btn" data-act="wx-refresh">${icon('sync', 16)}Update</button>${WXS.source === 'gps' && hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : WXS.source === 'farm' ? '<button type="button" class="link wx-link" data-act="wx-locate">Use my location</button>' : ''}`
     : `<button type="button" class="btn btn-sm wx-btn" data-act="wx-locate">${icon('pin', 16)}Use my location</button>${hasFarm ? '<button type="button" class="link wx-link" data-act="wx-farm">Use farm location</button>' : ''}`;
   return `<section class="wx" aria-label="Weather" aria-busy="${busy}">
-    <div class="wx-now">${icon(sky, 46)}<div class="c"><b>${SKY[sky]}</b><span>${now ? 'Now' : 'Today'} · ${where}</span></div><div class="t">${now ? now.t : t.hi}°</div><div class="wx-rain"><b>${t.rain}%</b>rain</div></div>
+    <div class="wx-now">${icon(sky, 46)}<div class="c"><b>${now ? NOW_SKY[sky] : SKY[sky]}</b><span>${now ? 'Now' : 'Today'} · ${where}</span></div><div class="t">${now ? now.t : t.hi}°</div><div class="wx-rain"><b>${t.rain}%</b>rain</div></div>
     <div class="wx-week">${WX.map((d, i) => { const dd = d.date ? toDate(d.date) : new Date(TODAY.getTime() + i * 86400000); return `<div><span>${i ? DAYS[dd.getDay()] : 'Today'}</span>${icon(d.sky, 20)}<span class="hi">${d.hi}°</span><span class="lo">${d.lo}°</span><span class="pr">${d.rain}%</span></div>`; }).join('')}</div>
     ${wa.map(a => `<div class="wx-alert tone-${a.tone}">${icon(a.tone === 'warn' ? 'alert' : 'rain', 18)}<span>${esc(a.text)}</span></div>`).join('')}
     ${WXS.err ? `<p class="wx-err" role="status">${icon('info', 16)}<span>${esc(WXS.err)}</span></p>` : ''}
