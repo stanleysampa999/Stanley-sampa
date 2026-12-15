@@ -500,6 +500,53 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="projects">
       <article class="project">
         <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Is Kasanka becoming an island? Wildlife corridors linking Kasanka, Lavushi Manda and the Bangweulu Wetlands, 2017 vs 2026 · Dynamic World and Sentinel-2"><img src="img/maps/kasanka-corridors-2017-2026.webp" width="2000" height="1414" alt="Map of least-cost wildlife corridors from Kasanka National Park north to the Bangweulu GMA and east to Lavushi Manda National Park, drawn over a 2026 Sentinel-2 image, with a Zambia locator, 2017 and 2026 land cover maps and a table of key results" loading="lazy"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Connectivity</p>
+          <h3>Is Kasanka becoming an island? Wildlife corridors, 2017 and 2026</h3>
+          <p>Kasanka is one of Zambia’s smallest national parks. Lavushi Manda National Park and the Bangweulu GMA already share a border, so the real question is whether Kasanka, 31 km from Lavushi Manda and 22 km from Bangweulu, is still linked to them. I built dry-season land cover for 2017 and 2026 from Dynamic World, turned it into a movement-cost surface for large mammals (woodland easiest; farmland, settlements, main roads and steep slopes hardest) and mapped least-cost corridors following the Linkage Mapper approach.</p>
+          <p>Kasanka is still connected: the best route to Bangweulu is about 24 km and to Lavushi Manda about 35 km in both years. But the Bangweulu corridor lost 19% of its usable area, and woodland inside it fell from 61% to 53% as it thinned to shrubland. The Lavushi Manda corridor shrank by 7%.</p>
+          <p class="muted">Dynamic World misses many small farms, so pressure on the corridors may be higher than the model shows. 2026 also had more clear Sentinel-2 views than 2017 (median 82 against 35), so some tree–shrub shifts may reflect image availability.</p>
+          <figure class="chart" aria-label="Corridor area within 10 percent of the best route: Kasanka to Bangweulu 434 square kilometres in 2017 and 353 in 2026; Kasanka to Lavushi Manda 838 in 2017 and 778 in 2026">
+          <figcaption>Corridor area within 10% of the best route, km²</figcaption>
+          <div class="row wide">
+          <span class="row-label">Bangweulu, 2017</span>
+          <span class="track"><span class="bar c-then" style="left:0;width:48.22%"></span></span>
+          <span class="row-val">434</span>
+          </div>
+          <div class="row wide">
+          <span class="row-label">Bangweulu, 2026</span>
+          <span class="track"><span class="bar c-now" style="left:0;width:39.22%"></span></span>
+          <span class="row-val">353</span>
+          </div>
+          <div class="row wide">
+          <span class="row-label">Lavushi, 2017</span>
+          <span class="track"><span class="bar c-then" style="left:0;width:93.11%"></span></span>
+          <span class="row-val">838</span>
+          </div>
+          <div class="row wide">
+          <span class="row-label">Lavushi, 2026</span>
+          <span class="track"><span class="bar c-now" style="left:0;width:86.44%"></span></span>
+          <span class="row-val">778</span>
+          </div>
+          <div class="row wide axis" aria-hidden="true">
+          <span></span>
+          <span class="track">
+          <span class="tick start" style="left:0">0</span>
+          <span class="tick" style="left:33.33%">300</span>
+          <span class="tick" style="left:66.67%">600</span>
+          <span class="tick end" style="left:100%">900</span>
+          </span>
+          <span></span>
+          </div>
+          </figure>
+          <dl class="meta"><dt>Method</dt><dd>Cost-distance with GRASS r.cost and least-cost corridors (Linkage Mapper approach)</dd><dt>Data</dt><dd>Dynamic World and Sentinel-2, 2017 and 2026 · SRTM slope · OpenStreetMap roads · park and GMA boundaries</dd><dt>Software</dt><dd>QGIS 4 · Google Earth Engine through the QGIS plugin</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
           <button class="shot shot-main zoom" type="button" data-caption="Where Zambia lives: estimated population distribution, 2025 · WorldPop"><img src="img/maps/zambia-population-2025.webp" width="1600" height="1132" alt="Dark map of Zambia’s estimated 2025 population, with settlements glowing amber and white; the brightest areas follow the line of rail from Livingstone through Lusaka to the Copperbelt" loading="lazy"></button>
         </div>
         <div class="project-body">
@@ -885,23 +932,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
           <li><span><span class="tool">ArcGIS Pro</span>Build 100 km² hexagons and count records and species in each.</span></li>
           <li><span><span class="tool">ArcGIS Pro</span>Adjust species counts for survey effort and flag hexagons with too few records as data gaps.</span></li>
           <li><span><span class="tool">ArcGIS Pro</span>Overlay protected areas to find rich hexagons outside them, and publish a dashboard.</span></li>
-        </ol>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><span class="status status-up">Upcoming</span><ul class="chips" aria-label="Software"><li>ArcGIS Pro</li><li>QGIS</li><li>GEE</li></ul></div>
-        <h3>Corridors between Kasanka, Lavushi Manda and Bangweulu</h3>
-        <p class="q">Can wildlife still move between the two parks and the Bangweulu Wetlands, and how has land-cover change since 2017 shifted the best routes?</p>
-        <dl class="meta">
-          <dt>Data</dt><dd>Dynamic World 2017 and 2026 · OpenStreetMap roads and settlements · 30 m DEM · protected area boundaries</dd>
-          <dt>Output</dt><dd>Corridor maps for 2017 and 2026 with a change summary</dd>
-        </dl>
-        <p class="col-title">Methodology</p>
-        <ol class="steps">
-          <li><span><span class="tool">GEE</span>Export land cover for both years across the landscape.</span></li>
-          <li><span><span class="tool">QGIS</span>Build a resistance surface from land cover, roads, settlements and slope.</span></li>
-          <li><span><span class="tool">ArcGIS Pro</span>Map least-cost corridors between the three areas for each year with Linkage Mapper.</span></li>
-          <li><span><span class="tool">ArcGIS Pro</span>Compare corridor length, cost and bottlenecks, and test how sensitive the results are to the resistance values.</span></li>
         </ol>
       </article>
     </div>
