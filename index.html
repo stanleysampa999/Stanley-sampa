@@ -500,14 +500,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="projects">
       <article class="project">
         <div class="project-media">
-          <button class="shot shot-main zoom" type="button" data-caption="Is Kasanka becoming an island? Not yet: Kasanka is still linked to Lavushi Manda NP and the Bangweulu GMA, but its corridor to Bangweulu narrowed by 19% between 2017 and 2026 · Dynamic World and Sentinel-2"><img src="img/maps/kasanka-corridors-2017-2026-v3.webp" width="2000" height="1414" alt="Map of least-cost wildlife corridors from Kasanka National Park north to the Bangweulu GMA and east to Lavushi Manda National Park, with a Zambia locator, large 2017 and 2026 land cover maps of the whole landscape including Lake Bangweulu and its swamps, and a table of key results" loading="lazy"></button>
+          <button class="shot shot-main zoom" type="button" data-caption="Is Kasanka becoming an island? Not yet: Kasanka is still linked to Lavushi Manda NP and the Bangweulu GMA, but its corridor to Bangweulu narrowed by 19% between 2017 and 2026 · Dynamic World and Sentinel-2"><img src="img/maps/kasanka-corridors-2017-2026-v4.webp" width="2000" height="1414" alt="Map of least-cost wildlife corridors from Kasanka National Park north to the Bangweulu GMA and east to Lavushi Manda National Park, with a Zambia locator, large 2017 and 2026 land cover maps of the whole landscape including Lake Bangweulu and its swamps, and a table of key results" loading="lazy"></button>
         </div>
         <div class="project-body">
           <p class="eyebrow">Dec 2026 · Connectivity</p>
           <h3>Is Kasanka becoming an island? Not yet, but its Bangweulu corridor is narrowing</h3>
           <p>Kasanka is one of Zambia’s smallest national parks. Lavushi Manda National Park and the Bangweulu GMA already share a border, so the real question is whether Kasanka, 31 km from Lavushi Manda and 22 km from Bangweulu, is still linked to them. I built dry-season land cover for 2017 and 2026 from Dynamic World, turned it into a movement-cost surface for large mammals (woodland easiest; farmland, settlements, main roads and steep slopes hardest) and mapped least-cost corridors following the Linkage Mapper approach.</p>
           <p>Kasanka is still connected: the best route to Bangweulu is about 24 km and to Lavushi Manda about 35 km in both years. But the Bangweulu corridor lost 19% of its usable area, and woodland inside it fell from 61% to 53% as it thinned to shrubland. The Lavushi Manda corridor shrank by 7%.</p>
-          <p class="muted">Dynamic World misses many small farms, so pressure on the corridors may be higher than the model shows. 2026 also had more clear Sentinel-2 views than 2017 (median 82 against 35), so some tree–shrub shifts may reflect image availability.</p>
+          <p>Field research points the same way, only more sharply. <a href="https://doi.org/10.1016/j.crm.2026.100889">Chama et al. (2026)</a> found that forest cover in Kafinda GMA’s community forest areas, which border Kasanka, fell from 84% to 52% between 2020 and 2025 as farms expanded. Dynamic World misses much of this clearing, so the corridors are probably under more pressure than the model shows.</p>
+          <p class="muted">2026 also had more clear Sentinel-2 views than 2017 (median 82 against 35), so some tree–shrub shifts may reflect image availability.</p>
           <figure class="chart" aria-label="Corridor area within 10 percent of the best route: Kasanka to Bangweulu 434 square kilometres in 2017 and 353 in 2026; Kasanka to Lavushi Manda 838 in 2017 and 778 in 2026">
           <figcaption>Corridor area within 10% of the best route, km²</figcaption>
           <div class="row wide">
@@ -541,7 +542,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
           <span></span>
           </div>
           </figure>
-          <dl class="meta"><dt>Method</dt><dd>Cost-distance with GRASS r.cost and least-cost corridors (Linkage Mapper approach)</dd><dt>Data</dt><dd>Dynamic World and Sentinel-2, 2017 and 2026 · SRTM slope · OpenStreetMap roads · park and GMA boundaries</dd><dt>Software</dt><dd>QGIS 4 · Google Earth Engine through the QGIS plugin</dd></dl>
+          <dl class="meta"><dt>Method</dt><dd>Cost-distance with GRASS r.cost and least-cost corridors (Linkage Mapper approach)</dd><dt>Data</dt><dd>Dynamic World and Sentinel-2, 2017 and 2026 · SRTM slope · OpenStreetMap roads · park and GMA boundaries · Chama et al. (2026), Climate Risk Management</dd><dt>Software</dt><dd>QGIS 4 · Google Earth Engine through the QGIS plugin</dd></dl>
         </div>
       </article>
 
