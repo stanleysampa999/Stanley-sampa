@@ -500,6 +500,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="projects">
       <article class="project">
         <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Movements of three elephant bulls in the Great Limpopo Transfrontier Conservation Area, 50,842 GPS fixes, March 2022 to July 2025 · workshop training data · made in R"><img src="img/maps/r-elephant-tracks.webp" width="2000" height="1270" alt="Map of the GPS tracks of three elephant bulls across Kruger, Limpopo and Banhine national parks and neighbouring protected areas, with start and end points, a scale bar and a north arrow"></button>
+          <ul class="shots" aria-label="More elephant movement maps">
+          <li><button class="shot zoom" type="button" data-caption="Kernel density home ranges of the three bulls, 95% and 50% contours · made in R"><img src="img/maps/r-elephant-kde.webp" alt="Map of kernel density home range contours for three elephant bulls over their GPS tracks, with protected area boundaries" loading="lazy"></button><span>Home ranges, KDE</span></li>
+          <li><button class="shot zoom" type="button" data-caption="Dynamic Brownian bridge home ranges of the three bulls · made in R"><img src="img/maps/r-elephant-dbbmm.webp" alt="Map of dynamic Brownian bridge home ranges for three elephant bulls, with protected area boundaries" loading="lazy"></button><span>Home ranges, dBBMM</span></li>
+          </ul>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Movement ecology</p>
+          <h3>Elephant movement in R: tracks and home ranges</h3>
+          <p>After the NITheCS Advanced Animal Movement Modelling Training Workshop at Stellenbosch University in September 2026, I practised the methods on the workshop’s training data: GPS collar records of three elephant bulls in the Great Limpopo Transfrontier Conservation Area. I cleaned the tracks, removing duplicate fixes, and mapped where each bull went across Kruger, Limpopo and Banhine national parks and the land around them.</p>
+          <p>I then estimated each bull’s home range two ways, with kernel density estimation and with dynamic Brownian bridge movement models, which use the order and timing of the fixes and so follow the routes the animals actually took. The workshop was taught by Dr Josh Cullen (UC Santa Cruz), Dr Katharina von Dürckheim (Wildlife Free to Roam) and Prof Francesco Petruccione (NITheCS Director).</p>
+          <p class="muted">Practice work on workshop training data, not a study of these animals.</p>
+          <dl class="meta"><dt>Method</dt><dd>Track cleaning, kernel density and dynamic Brownian bridge home ranges</dd><dt>Data</dt><dd>Workshop training data, GPS collars on three elephant bulls · GLTFCA protected areas</dd><dt>Software</dt><dd>R and RStudio (amt, move, sf, ggplot2)</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
           <button class="shot shot-main zoom" type="button" data-caption="Is Kasanka becoming an island? Not yet: Kasanka is still linked to Lavushi Manda NP and the Bangweulu GMA, but its corridor to Bangweulu narrowed by 19% between 2017 and 2026 · Dynamic World and Sentinel-2"><img src="img/maps/kasanka-corridors-2017-2026-v4.webp" width="2000" height="1414" alt="Map of least-cost wildlife corridors from Kasanka National Park north to the Bangweulu GMA and east to Lavushi Manda National Park, with a Zambia locator, large 2017 and 2026 land cover maps of the whole landscape including Lake Bangweulu and its swamps, and a table of key results" loading="lazy"></button>
         </div>
         <div class="project-body">
