@@ -518,6 +518,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
       <article class="project">
         <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Are Zambia’s protected areas holding their forest? Forest lost inside 519 national parks, GMAs and forest reserves compared with unprotected land within 10 km, 2017–2024 · Hansen Global Forest Change and WDPA"><img src="img/maps/zambia-protected-areas-forest-2017-2024.webp" width="2400" height="1700" alt="Map of Zambia’s national parks, game management areas and forest reserves coloured by how their forest loss from 2017 to 2024 compares with unprotected land within 10 km, with charts of loss rates by protected area type"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Protected areas</p>
+          <h3>Are Zambia’s protected areas holding their forest?</h3>
+          <p>Zambia has 519 national parks, game management areas (GMAs) and forest reserves. For each one I compared the forest it lost every year from 2017 to 2024 with the unprotected land within 10 km of it, using the Hansen Global Forest Change data.</p>
+          <p>National parks are holding. They lost 0.03% of their forest a year, about 21 times slower than the unprotected land around them, and 17 of the 18 parks with unprotected forest nearby did better than their surroundings. GMAs lost forest at about half the rate around them (0.31% a year inside against 0.59% outside), but 7 of the 36 lost it faster. Mumbwa GMA lost 1.6% a year, three times the rate around it. Forest reserves lost the most, 0.53% a year against 0.76% around them, and 174 of the 422 I could compare lost forest faster than their surroundings.</p>
+          <p>The gap is closing. Forest loss inside GMAs more than doubled, from 0.21% a year in 2017 to 0.48% in 2024, while the land around them rose more slowly, from 0.57% to 0.74%. GMAs and forest reserves hold almost four times as much forest as the national parks and are the buffers around them, so if they lose forest as fast as unprotected land, the parks will slowly become islands. Kafinda GMA, next to Kasanka, lost 1.2% a year against 0.91% around it, which fits what <a href="https://doi.org/10.1016/j.crm.2026.100889">Chama et al. (2026)</a> found on the ground.</p>
+          <p class="muted">This compares each area with its neighbours; it does not prove that protection caused the difference, and satellite forest loss also picks up some fire damage in miombo woodland.</p>
+          <dl class="meta"><dt>Method</dt><dd>Forest loss rate inside each area against a 10 km ring of unprotected land around it, per year, at 30 m</dd><dt>Data</dt><dd>Hansen et al. (2013), Global Forest Change v1.12 · World Database on Protected Areas, UNEP-WCMC and IUCN · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>QGIS 4 · Google Earth Engine</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="How much of Zambia’s national parks burns? Fire frequency 2016–2025 and area burned each year in the 20 national parks, early and late dry season · MODIS burned area"><img src="img/maps/zambia-national-parks-fire-atlas-2016-2025.webp" width="2400" height="1700" alt="Dark map of Zambia showing how many years out of ten each place burned from 2016 to 2025, with the national parks outlined and a bar chart of the share of each park burned each year"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Fire</p>
+          <h3>How much of Zambia’s national parks burns?</h3>
+          <p>I mapped every fire in Zambia’s 20 national parks from 2016 to 2025 using MODIS burned area, and split each year’s burning into early (May–July) and late (first burned August–November) dry season.</p>
+          <p>About half of park land burns in an average year: 48%, led by Isangano (73%) and Kafue (69%). Most of it burns late. 63% of the burned area burned in August–November, and 17 of the 20 parks burn mostly late, which matters because late fires usually burn hotter and kill more trees. VIIRS and FireCCI51 agree closely with MODIS (r = 0.99 and 0.90).</p>
+          <p class="muted">MODIS misses many small fires, so the true area burned is likely higher.</p>
+          <dl class="meta"><dt>Method</dt><dd>Burned area per park and year, early and late dry season, with a fire-frequency raster for Zambia at 500 m</dd><dt>Data</dt><dd>Giglio et al. (2018), MODIS MCD64A1 · VIIRS VNP64A1 and FireCCI51 as cross-checks · WDPA, UNEP-WCMC and IUCN · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>QGIS 4 · Google Earth Engine</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
           <button class="shot shot-main zoom" type="button" data-caption="Is Kasanka becoming an island? Not yet: Kasanka is still linked to Lavushi Manda NP and the Bangweulu GMA, but its corridor to Bangweulu narrowed by 19% between 2017 and 2026 · Dynamic World and Sentinel-2"><img src="img/maps/kasanka-corridors-2017-2026-v4.webp" width="2000" height="1414" alt="Map of least-cost wildlife corridors from Kasanka National Park north to the Bangweulu GMA and east to Lavushi Manda National Park, with a Zambia locator, large 2017 and 2026 land cover maps of the whole landscape including Lake Bangweulu and its swamps, and a table of key results" loading="lazy"></button>
         </div>
         <div class="project-body">
@@ -900,43 +929,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <section class="section wrap" id="upcoming">
     <div class="sec-head">
       <p class="eyebrow">Upcoming projects</p>
-      <h2>Protected areas, fire and biodiversity in Zambia</h2>
+      <h2>Biodiversity in Zambia</h2>
     </div>
     <div class="upcoming">
-      <article class="proj">
-        <div class="proj-top"><span class="status status-up">Upcoming</span><ul class="chips" aria-label="Software"><li>ArcGIS Pro</li><li>QGIS</li><li>GEE</li></ul></div>
-        <h3>Are Zambia’s protected areas holding their forest?</h3>
-        <p class="q">Are national parks, GMAs and forest reserves losing tree cover more slowly than the land around them?</p>
-        <dl class="meta">
-          <dt>Data</dt><dd>Dynamic World tree class 2017–2026 · Hansen Global Forest Change · park, GMA and forest reserve boundaries</dd>
-          <dt>Output</dt><dd>Map series and a dashboard ranking areas by inside-versus-outside loss</dd>
-        </dl>
-        <p class="col-title">Methodology</p>
-        <ol class="steps">
-          <li><span><span class="tool">GEE</span>Build yearly dry-season tree cover and loss years, and total the loss and gain for every protected area.</span></li>
-          <li><span><span class="tool">QGIS</span>Clean the boundaries and draw 10 km buffers outside each area, leaving out neighbouring protected land.</span></li>
-          <li><span><span class="tool">GEE</span>Compare annual loss inside each area with its buffer, and check a sample of change pixels against high-resolution imagery.</span></li>
-          <li><span><span class="tool">ArcGIS Pro</span>Produce a map series and a dashboard ranking areas by inside-versus-outside loss.</span></li>
-        </ol>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><span class="status status-up">Upcoming</span><ul class="chips" aria-label="Software"><li>ArcGIS Pro</li><li>QGIS</li><li>GEE</li></ul></div>
-        <h3>Fire atlas of Zambia’s national parks</h3>
-        <p class="q">How much of each park burns each year, and how much burns late in the dry season, when fires are hottest?</p>
-        <dl class="meta">
-          <dt>Data</dt><dd>MODIS and VIIRS burned area · VIIRS active fire · Sentinel-2 dNBR</dd>
-          <dt>Output</dt><dd>Park statistics, fire-frequency maps and an ArcGIS StoryMap</dd>
-        </dl>
-        <p class="col-title">Methodology</p>
-        <ol class="steps">
-          <li><span><span class="tool">GEE</span>Extract burn dates for 2016–2026 and split them into early (May–July) and late (August–November) dry season.</span></li>
-          <li><span><span class="tool">GEE</span>Calculate burned area, fire frequency and late-season share for each park.</span></li>
-          <li><span><span class="tool">GEE</span>Map Sentinel-2 burn severity for focus parks, with thresholds checked against MODIS and water masked out.</span></li>
-          <li><span><span class="tool">QGIS</span><span class="tool">ArcGIS Pro</span>Build park statistics, fire-frequency maps and a StoryMap.</span></li>
-        </ol>
-      </article>
-
       <article class="proj">
         <div class="proj-top"><span class="status status-up">Upcoming</span><ul class="chips" aria-label="Software"><li>ArcGIS Pro</li><li>QGIS</li><li>GEE</li></ul></div>
         <h3>Biodiversity hexagons and survey gaps</h3>
