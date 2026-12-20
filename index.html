@@ -500,6 +500,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="projects">
       <article class="project">
         <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Copper, cities and countryside: land cover in Lusaka, Solwezi and Nchelenge districts, 2026 · Landsat 9, supervised classification"><img src="img/maps/three-districts-landcover-2026.webp" width="2400" height="1697" alt="Three land cover maps side by side: Lusaka District mostly built-up, Solwezi District mostly woodland and Nchelenge District with Lake Mweru covering much of the west, with a bar chart of each district’s land cover shares and a Zambia locator map"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Land cover</p>
+          <h3>Copper, cities and countryside: land cover in three districts, 2026</h3>
+          <p>Three Zambian districts with very different landscapes: Lusaka, the capital; Solwezi, a copper mining district; and Nchelenge on the shore of Lake Mweru. I classified 2026 Landsat 9 imagery of each into six land cover classes with a supervised classification in Google Earth Engine.</p>
+          <p>Built-up land covers 56% of Lusaka District. Solwezi is still 60% woodland, and bare ground and mine sites cover only 0.35% of it (44 km²). Lake Mweru and its wetlands make up 42% of Nchelenge. Overall accuracy was 85% (kappa 0.81, 685 check points), from 78% in Lusaka to 88% in Solwezi.</p>
+          <p class="muted">Satellite data only, not ground-truthed. Each map is drawn at its own scale.</p>
+          <dl class="meta"><dt>Method</dt><dd>Supervised classification into six classes, accuracy from a confusion matrix of check points, areas counted from the classified pixels</dd><dt>Data</dt><dd>Landsat 9 OLI-2, April–October 2026, 30 m (USGS) · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="What covers Kafue National Park? Supervised and unsupervised land cover maps, 2026 · Landsat 9"><img src="img/maps/kafue-landcover-2026.webp" width="2400" height="1697" alt="Two land cover maps of Kafue National Park side by side, supervised and unsupervised, showing woodland, grassland, cropland and water around Lake Itezhi-Tezhi, with a chart comparing the class shares and a Zambia locator map" loading="lazy"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Land cover</p>
+          <h3>What covers Kafue National Park? Land cover 2026</h3>
+          <p>Kafue is Zambia’s largest national park, 22,532 km². For my MSc Remote Sensing and GIS course I mapped its land cover from 2026 Landsat 9 imagery in two ways: a supervised classification, a Support Vector Machine trained on samples I drew, and an unsupervised classification whose groups I then labelled.</p>
+          <p>Woodland and grassland cover about nine-tenths of the park, 48% and 43% in the supervised map. The supervised map was far more accurate, 91% against 61% (kappa 0.88 against 0.35), and the unsupervised map showed almost three times as much cropland, 20% against 7%.</p>
+          <p class="muted">Some of the “cropland” may be dry grass or recently burned ground; ground checks would confirm it.</p>
+          <dl class="meta"><dt>Method</dt><dd>Supervised (Support Vector Machine) and unsupervised (ISO Cluster) classification, accuracy from a confusion matrix of check points</dd><dt>Data</dt><dd>Landsat 9 OLI-2, April–October 2026, 30 m (USGS) · WDPA park boundary</dd><dt>Software</dt><dd>ArcGIS Pro · QGIS 4</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="When does Nsumbu burn? Years burned late in the dry season, and area burned early and late each year in Nsumbu National Park, 2016–2025 · MODIS burned area"><img src="img/maps/nsumbu-fire-seasons-2016-2025.webp" width="2400" height="1697" alt="Dark map of Nsumbu National Park on Lake Tanganyika coloured by how many years out of ten each place burned late in the dry season, with a bar chart of the area burned early and late each year from 2016 to 2025" loading="lazy"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Fire</p>
+          <h3>When does Nsumbu burn? Early and late fires, 2016–2025</h3>
+          <p>Using MODIS burned area, I mapped how many years out of ten each part of Nsumbu National Park burned late in the dry season, and how much of the park burned early (May–July) and late (August–November) each year.</p>
+          <p>In an average year 39% of the park burns, and 58% of the burned area burns late. Most of the burning was late in 7 of the 10 years, and 2025 had the most late burning of the decade: 666 km², 78% of that year’s burned area. This matters because late fires usually burn hotter and kill more trees.</p>
+          <p class="muted">MODIS misses small fires, so the true area burned is likely higher; ground checks would confirm these patterns.</p>
+          <dl class="meta"><dt>Method</dt><dd>Burned area per year, early and late dry season, and a late-burn frequency map at 500 m</dd><dt>Data</dt><dd>Giglio et al. (2018), MODIS MCD64A1 · WDPA, UNEP-WCMC and IUCN · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>QGIS 4 · Google Earth Engine</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Nutri-Aid Trust project areas, December 2026: five projects in 13 districts of Southern, Central, Western and Eastern provinces"><img src="img/maps/nat-project-areas-2026.webp" width="2400" height="1697" alt="Map of Zambia with the districts where Nutri-Aid Trust runs projects coloured by project, and four zoomed boxes for Central, Western, Eastern and Southern provinces naming each district and its projects" loading="lazy"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Project mapping</p>
+          <h3>Where Nutri-Aid Trust works: project areas, 2026</h3>
+          <p>A map of the five projects Nutri-Aid Trust runs in 13 districts of Southern, Central, Western and Eastern provinces, made for the organisation’s planning and reporting. The national map shows where each project sits, and a zoomed box for each province names its districts, projects and funders, with NAT’s head office in Lusaka and its Gwembe office in Munyumbwe.</p>
+          <dl class="meta"><dt>Data</dt><dd>NAT Strategic Plan 2027–2031 and project records · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>QGIS 4</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
           <button class="shot shot-main zoom" type="button" data-caption="Movements of three elephant bulls in the Great Limpopo Transfrontier Conservation Area, 50,842 GPS fixes, March 2022 to July 2025 · workshop training data · made in R"><img src="img/maps/r-elephant-tracks.webp" width="2000" height="1270" alt="Map of the GPS tracks of three elephant bulls across Kruger, Limpopo and Banhine national parks and neighbouring protected areas, with start and end points, a scale bar and a north arrow"></button>
           <ul class="shots" aria-label="More elephant movement maps">
           <li><button class="shot zoom" type="button" data-caption="Kernel density home ranges of the three bulls, 95% and 50% contours · made in R"><img src="img/maps/r-elephant-kde.webp" alt="Map of kernel density home range contours for three elephant bulls over their GPS tracks, with protected area boundaries" loading="lazy"></button><span>Home ranges, KDE</span></li>
