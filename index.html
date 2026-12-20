@@ -500,6 +500,48 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="projects">
       <article class="project">
         <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Five towns on the move: built-up growth 2017–2026 in Solwezi, Kapiri Mposhi, Chinsali, Kasama and Chipata · Dynamic World"><img src="img/maps/growing-towns-2017-2026.webp" width="2400" height="1697" alt="Five square maps at the same scale showing built-up land in 2017 in dark grey and new built-up land since 2017 in orange around Solwezi, Kapiri Mposhi, Chinsali, Kasama and Chipata, with a bar chart of built-up area in 2017 and 2026 and a locator map of Zambia"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Urban growth</p>
+          <h3>Five towns on the move: built-up growth 2017–2026</h3>
+          <p>Zambia’s secondary towns are growing fast. Using Dynamic World, I compared dry-season land cover in 2017 and 2026 in a 20 × 20 km square around Solwezi, Kapiri Mposhi, Chinsali, Kasama and Chipata, all at the same scale, and traced what the new built-up land replaced.</p>
+          <p>Solwezi’s built-up land nearly tripled, from 24 to 66 km² (+175%), followed by Kapiri Mposhi (+81%), Chinsali (+54%), Kasama (+48%) and Chipata (+35%). Across the five squares 103 km² of land was newly built up; 13 km² of it was woodland in 2017, and most of the rest was scrub, fields and fallow at the towns’ edges.</p>
+          <p class="muted">Dynamic World had about twice as many satellite views in 2026 as in 2017, so part of the change may come from seeing more.</p>
+          <dl class="meta"><dt>Method</dt><dd>Most frequent Dynamic World class in May–October of each year, compared cell by cell at 30 m</dd><dt>Data</dt><dd>Dynamic World V1 (Google and WRI) · OpenStreetMap town centres · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Where should Kapiri’s harvest gather? Market access and candidate crop aggregation sites in Kapiri Mposhi District · WorldCereal, travel time to cities, GRIP4 roads"><img src="img/maps/kapiri-mposhi-market-access-2026.webp" width="2400" height="1697" alt="Map of Kapiri Mposhi District shaded in teal by a site score for crop aggregation centres, with main roads, the towns of Kapiri Mposhi and Kabwe, four numbered orange candidate sites with cards of their farmland, road distance and travel time, and small maps of travel time and farmland" loading="lazy"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Market access</p>
+          <h3>Where should Kapiri’s harvest gather? Market access and aggregation sites</h3>
+          <p>Getting crops from farm to buyer is one of the hardest steps for smallholders. For Kapiri Mposhi District I measured how far farmland is from a city market, then scored every 500 m cell as a site for a crop aggregation centre: plenty of farmland within 10 km, a main road within reach, and away from the towns that already have markets.</p>
+          <p>Two-thirds of the district’s 1,688 km² of farmland is more than an hour from a city, and 10% is more than three hours away. The four best sites lie south-east of Kapiri Mposhi town; the top one has 115 km² of farmland within 10 km and sits 2 km from a main road.</p>
+          <p class="muted">These are starting points for a field visit, not final choices. The weights are my own choice, and travel times use the 2015 road network.</p>
+          <dl class="meta"><dt>Method</dt><dd>Travel-time bands and a weighted site score (farmland 0.5, road 0.3, distance from markets 0.2); best sites at least 25 km apart</dd><dt>Data</dt><dd>ESA WorldCereal 2021 · travel time to cities (Weiss et al. 2018) · GRIP4 roads (Meijer et al. 2018) · WDPA · OpenStreetMap · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Sorghum fits most of Gwembe: land suitability for rain-fed sorghum and what covers that land now · CHIRPS, TerraClimate, FABDEM, iSDAsoil, WorldCereal, Dynamic World"><img src="img/maps/gwembe-sorghum-suitability-2026.webp" width="2400" height="1697" alt="Map of Gwembe District beside Lake Kariba showing land suitable for sorghum split into farmed now in brown, woodland in green and open land in yellow, with steep escarpment land in grey, three small maps of rainfall, heat and slope above it, and a bar chart of suitable land by current use" loading="lazy"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Land suitability</p>
+          <h3>Sorghum fits most of Gwembe: land suitability for rain-fed sorghum</h3>
+          <p>Where in Gwembe District does rain-fed sorghum fit? I scored seasonal rainfall (CHIRPS, 30 seasons), growing-season temperature (TerraClimate), slope (FABDEM) and soil (iSDAsoil) against sorghum’s needs from FAO and ECOCROP, weighted them, and left out water, built-up land and the steep escarpment. Then I checked what covers the suitable land today.</p>
+          <p>86% of the district’s land, 2,562 km², suits rain-fed sorghum: the rain is enough everywhere and the escarpment is the main limit. Only about a tenth of the land is farmed now. 954 km² of suitable open land (grass, scrub and fallow) could take more sorghum without clearing woodland, while 1,324 km² of suitable land is woodland that is better kept, or farmed with trees.</p>
+          <p class="muted">Suitability is not yield: drought years, pests and markets also matter, and the crop map may miss small fields. The weights are my own choice.</p>
+          <dl class="meta"><dt>Method</dt><dd>Weighted overlay (rain 0.3, heat 0.2, slope 0.3, soil 0.2) with FAO and ECOCROP thresholds, crossed with current land cover</dd><dt>Data</dt><dd>CHIRPS · TerraClimate · FABDEM · iSDAsoil · ESA WorldCereal 2021 · Dynamic World 2026 · JRC Global Surface Water · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
           <button class="shot shot-main zoom" type="button" data-caption="Who lives on Lusaka’s flood-prone ground? Terrain flood susceptibility of Lusaka District with compounds reported to flood · FABDEM, MERIT Hydro and GHS-POP"><img src="img/maps/lusaka-flood-exposure-2026.webp" width="2400" height="1697" alt="Map of Lusaka District shaded from light to dark blue by flood susceptibility, darkest across the low western and southern basin, with orange dots for compounds reported to flood such as Kanyama, Misisi and Chawama, and a bar chart of residents in each class"></button>
         </div>
         <div class="project-body">
