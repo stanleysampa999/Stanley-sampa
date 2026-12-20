@@ -500,6 +500,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="projects">
       <article class="project">
         <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Who lives on Lusaka’s flood-prone ground? Terrain flood susceptibility of Lusaka District with compounds reported to flood · FABDEM, MERIT Hydro and GHS-POP"><img src="img/maps/lusaka-flood-exposure-2026.webp" width="2400" height="1697" alt="Map of Lusaka District shaded from light to dark blue by flood susceptibility, darkest across the low western and southern basin, with orange dots for compounds reported to flood such as Kanyama, Misisi and Chawama, and a bar chart of residents in each class"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Flood risk</p>
+          <h3>Who lives on Lusaka’s flood-prone ground?</h3>
+          <p>Lusaka floods most rainy seasons, and the compounds hit hardest are well known. I built a flood susceptibility index for Lusaka District from terrain alone (height above the nearest drainage line, hollows lower than the ground around them, and flat ground) using FABDEM, an elevation model with buildings and trees removed, and MERIT Hydro. I then overlaid where people live and where the city is built up.</p>
+          <p>Lusaka’s western and southern compounds sit in a low, flat basin. About 22% of residents, roughly 495,000 people, live on the most flood-prone ground, together with 53 km² of built-up land, 24% of the city’s. Six of eight compounds reported in studies and news to flood (Kanyama, John Laing, Makeni Villa, Misisi, Kuku and Chawama) lie on high or very high ground.</p>
+          <p class="muted">Terrain only: George and Kalikiliki also flood but score low, because drains, waste and groundwater are not in the model. The index weights are my own choice, and population is GHS-POP 2025 shares scaled to the 2022 census.</p>
+          <dl class="meta"><dt>Method</dt><dd>Weighted terrain index (height above drainage 0.5, hollows 0.3, flatness 0.2) in five classes, overlaid on population and built-up land</dd><dt>Data</dt><dd>FABDEM (Hawker et al. 2022) · MERIT Hydro (Yamazaki et al. 2019) · GHS-POP 2025 (JRC) · 2022 census · my 2026 Landsat 9 land cover · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <button class="shot shot-main zoom" type="button" data-caption="Greener streets, cooler ground: hot-season ground temperature and green cover in Lusaka, September–October 2026 · Landsat 8 and 9, Sentinel-2"><img src="img/maps/lusaka-trees-heat-2026.webp" width="1700" height="2404" alt="Portrait map of Lusaka District coloured from pale yellow to dark red by ground temperature, with leafy suburbs such as Roma and Kabulonga labelled in green near 34 degrees and compounds such as John Laing and Kanyama labelled in red near 39 degrees, a chart of temperature by green cover and a small green cover map" loading="lazy"></button>
+        </div>
+        <div class="project-body">
+          <p class="eyebrow">Dec 2026 · Urban heat</p>
+          <h3>Greener streets, cooler ground: trees and heat in Lusaka</h3>
+          <p>Do trees keep Lusaka cooler? I mapped ground surface temperature across Lusaka District in the hot season, September–October 2026, from Landsat 8 and 9, and measured green cover from Sentinel-2. At that time of year trees are green while grass is dry, so greenness picks out trees and watered gardens.</p>
+          <p>Built-up blocks that are 30% or more green averaged 35.0&nbsp;°C, against 37.7&nbsp;°C for blocks under 5% green. Leafy Roma and Kabulonga ran at about 34&nbsp;°C, while John Laing reached 39.9&nbsp;°C. The hottest compounds, including Kanyama, Chawama and Misisi, are also among the most flood-prone.</p>
+          <p class="muted">Ground temperature is not air temperature, and roofs, building density and terrain matter too.</p>
+          <dl class="meta"><dt>Method</dt><dd>Hot-season median surface temperature, green cover share (NDVI 0.4 or more) and 450 m built-up blocks</dd><dt>Data</dt><dd>Landsat 8 and 9 Collection 2 (USGS) · Sentinel-2 (ESA Copernicus) · Dynamic World 2026 · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
           <button class="shot shot-main zoom" type="button" data-caption="Copper, cities and countryside: land cover in Lusaka, Solwezi and Nchelenge districts, 2026 · Landsat 9, supervised classification"><img src="img/maps/three-districts-landcover-2026.webp" width="2400" height="1697" alt="Three land cover maps side by side: Lusaka District mostly built-up, Solwezi District mostly woodland and Nchelenge District with Lake Mweru covering much of the west, with a bar chart of each district’s land cover shares and a Zambia locator map"></button>
         </div>
         <div class="project-body">
