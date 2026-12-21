@@ -810,35 +810,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
       <article class="project">
         <div class="project-media">
-          <figure class="chart" aria-label="Zambia Dynamic World tree class, 2017 to 2026: gross loss 6.39 million hectares, gross gain 6.23 million hectares">
-          <figcaption>Dynamic World tree class, 2017–2026, million ha</figcaption>
-          <div class="row">
-          <span class="row-label">Gross loss</span>
-          <span class="track"><span class="bar c-agri" style="left:0;width:91.3%"></span></span>
-          <span class="row-val">6.39</span>
-          </div>
-          <div class="row">
-          <span class="row-label">Gross gain</span>
-          <span class="track"><span class="bar c-tree" style="left:0;width:88.96%"></span></span>
-          <span class="row-val">6.23</span>
-          </div>
-          <div class="row axis" aria-hidden="true">
-          <span></span>
-          <span class="track">
-          <span class="tick start" style="left:0">0</span>
-          <span class="tick" style="left:28.57%">2</span>
-          <span class="tick" style="left:57.14%">4</span>
-          <span class="tick" style="left:85.71%">6</span>
-          </span>
-          <span></span>
-          </div>
-          </figure>
+          <button class="shot shot-main zoom" type="button" data-caption="Tree cover change across Zambia, 2017–2026 · Dynamic World"><img src="img/maps/zambia-tree-cover-change-2017-2026.webp" width="2400" height="1697" alt="Map of Zambia showing net change in tree cover between 2017 and 2026, brown where trees were lost and teal where they were gained, with two small maps of tree cover in 2017 and 2026 and charts of gross loss and gain and of net change by province"></button>
         </div>
         <div class="project-body">
-          <p class="eyebrow">Oct 2026 · National analysis</p>
+          <p class="eyebrow">Dec 2026 · National analysis</p>
           <h3>Tree cover change across Zambia, 2017–2026</h3>
-          <p>Using the Dynamic World tree class, I measured where Zambia gained and lost tree cover between 2017 and 2026. Gross losses of 6.39 million ha and gains of 6.23 million ha nearly cancel out, leaving a net loss of about 164,000 ha. A separate loss layer puts tree loss for 2017–2024 at 1.39 million ha.</p>
-          <dl class="meta"><dt>Data</dt><dd>Sentinel-2 Dynamic World tree class</dd><dt>Extent</dt><dd>Zambia, national</dd></dl>
+          <p>Using the Dynamic World tree class, I compared the May–October dry seasons of 2017 and 2026 for the whole country in Google Earth Engine, then mapped the net change for every 2.5 km cell and summed loss and gain by province.</p>
+          <p>Gross loss of 6.39 million ha and gain of 6.68 million ha nearly cancel out, leaving a net gain of about 295,000 ha. Central Province shows the largest net loss (−547,000 ha), followed by North-Western and Lusaka; Muchinga shows the largest net gain (+760,000 ha).</p>
+          <p class="muted">Dynamic World had about twice as many satellite views in 2026 as in 2017, and part of the gross loss and gain may be classification noise, so read the small net figure with care.</p>
+          <dl class="meta"><dt>Method</dt><dd>Most frequent Dynamic World class in May–October of each year, read at 100 m, compared pixel by pixel</dd><dt>Data</dt><dd>Dynamic World V1 (Google and WRI, Sentinel-2) · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
         </div>
       </article>
 
@@ -935,64 +915,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
       <article class="project">
         <div class="project-media">
-          <figure class="chart" aria-label="Change in class area: built-up plus 40.51 percent, agriculture plus 25.72 percent, tree cover minus 10.16 percent">
-          <figcaption>Change in class area, 2019–2024</figcaption>
-          <div class="row">
-          <span class="row-label">Built-up</span>
-          <span class="track"><span class="zero" style="left:25%"></span><span class="bar c-built" style="left:25%;width:67.52%"></span></span>
-          <span class="row-val">+40.51%</span>
-          </div>
-          <div class="row">
-          <span class="row-label">Agriculture</span>
-          <span class="track"><span class="zero" style="left:25%"></span><span class="bar c-agri" style="left:25%;width:42.87%"></span></span>
-          <span class="row-val">+25.72%</span>
-          </div>
-          <div class="row">
-          <span class="row-label">Tree cover</span>
-          <span class="track"><span class="zero" style="left:25%"></span><span class="bar c-tree" style="left:8.07%;width:16.93%"></span></span>
-          <span class="row-val">−10.16%</span>
-          </div>
-          <div class="row axis" aria-hidden="true">
-          <span></span>
-          <span class="track">
-          <span class="tick" style="left:8.33%">−10</span>
-          <span class="tick" style="left:25%">0</span>
-          <span class="tick" style="left:58.33%">+20</span>
-          <span class="tick" style="left:91.67%">+40</span>
-          </span>
-          <span></span>
-          </div>
-          </figure>
+          <button class="shot shot-main zoom" type="button" data-caption="Land cover change across Zambia, 2019–2024 · Esri / Impact Observatory 10 m land cover"><img src="img/maps/zambia-land-cover-change-2019-2024.webp" width="2400" height="1697" alt="Map of Zambia showing new cropland since 2019 in gold and brown, concentrated in Eastern, Central and Lusaka provinces, and new built-up land in red, beside three numbered close-ups that compare 10 m land cover in 2019 and 2024 near Chipangali, Katete and north of Lusaka"></button>
         </div>
         <div class="project-body">
-          <p class="eyebrow">Change detection</p>
-          <h3>Land cover change, 2019–2024</h3>
-          <p>Compared classified land cover for 2019, 2023 and 2024 from 10 m Sentinel-2 imagery. Built-up land and farmland expanded sharply while tree cover fell by about a tenth. A separate comparison extends the record from 2013 to 2026.</p>
-          <dl class="meta"><dt>Data</dt><dd>Sentinel-2 · Esri 10 m Land Cover</dd><dt>Years</dt><dd>2019, 2023, 2024</dd></dl>
+          <p class="eyebrow">Dec 2026 · Change detection</p>
+          <h3>Land cover change across Zambia, 2019–2024</h3>
+          <p>Using the Esri / Impact Observatory 10 m land cover series from Sentinel-2, I compared every part of Zambia in 2019, 2023 and 2024, summed the changes by province in Google Earth Engine and zoomed in on the three 12 km squares that changed most.</p>
+          <p>Between 2019 and 2024 cropland grew by 23% (+7,160 km²) and built-up land by 44% (+1,590 km²), while tree cover fell by 1.7%. Most new fields are in Eastern and Central provinces; 80% of them were open rangeland in 2019 and 20% were trees. Around Chipangali, cropland in one 12 km square went from 10 to 94 km², and north of Lusaka built-up land doubled.</p>
+          <p class="muted">Each year’s map is a separate machine-learning prediction, so part of the change between years, especially between trees and rangeland, may come from the model rather than the ground.</p>
+          <dl class="meta"><dt>Data</dt><dd>Esri / Impact Observatory 10 m land use / land cover time series (Karra et al. 2021) · DMMU and OCHA boundaries</dd><dt>Years</dt><dd>2019, 2023, 2024</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
         </div>
       </article>
 
       <article class="project">
         <div class="project-media">
-          <div class="plate plate-fireloss" role="img" aria-label="Decorative hatch pattern"><span class="plate-label">GLAD UMD · fire-driven forest loss</span></div>
+          <button class="shot shot-main zoom" type="button" data-caption="Forest loss from fire, Zambia 2001–2025 · GLAD UMD fire-driven forest loss on Hansen Global Forest Change"><img src="img/maps/zambia-forest-loss-from-fire-2001-2025.webp" width="2400" height="1697" alt="Map of Zambia with tree cover loss from other drivers in grey to black, tree cover in 2000 in pale green, and orange circles for fire-driven loss clustered in Western and North-Western provinces, beside charts of loss to fire and to other drivers by year and by province"></button>
         </div>
         <div class="project-body">
-          <p class="eyebrow">Fire</p>
-          <h3>Forest loss from fire, Zambia</h3>
-          <p>Forest loss attributed to fire across Zambia, mapped from the University of Maryland GLAD lab’s global fire-driven forest loss dataset.</p>
-          <dl class="meta"><dt>Software</dt><dd>QGIS</dd></dl>
+          <p class="eyebrow">Dec 2026 · Fire</p>
+          <h3>Forest loss from fire, Zambia 2001–2025</h3>
+          <p>How much of Zambia’s tree cover loss does fire cause? I combined the University of Maryland GLAD lab’s fire-driven forest loss map with Hansen’s Global Forest Change loss layer and summed every 30 m pixel by year and province in Google Earth Engine.</p>
+          <p>Very little: 27,700 ha of the 5.56 million ha lost since 2001, or 0.5%. Ninety per cent of the fire-driven loss is in Western and North-Western provinces, peaking at 8,100 ha in 2016. Loss from other drivers, such as clearing for farms and charcoal, rose from 42,000 ha in 2001 to 495,000 ha in 2025.</p>
+          <p class="muted">Landsat 8 joined the loss record in 2013, so part of the later rise may come from better detection.</p>
+          <dl class="meta"><dt>Data</dt><dd>GLAD UMD fire-driven forest loss (Tyukavina et al. 2022, updated to 2025) · Hansen Global Forest Change v1.13 · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
         </div>
       </article>
 
       <article class="project">
         <div class="project-media">
-          <div class="plate plate-fire" role="img" aria-label="Decorative ring pattern"><span class="plate-label">MODIS · FAO EarthMap</span></div>
+          <button class="shot shot-main zoom" type="button" data-caption="Zambia fire infographic 2001–2025 · MODIS MCD64A1 burned area"><img src="img/maps/zambia-fire-infographic-2001-2025.webp" width="1700" height="2404" alt="Portrait fire infographic for Zambia: a map of how many years each place burned between 2001 and 2025, darkest in the north, four headline figures, and charts of burned area by year, by month, by province and by land cover"></button>
         </div>
         <div class="project-body">
-          <p class="eyebrow">Fire</p>
-          <h3>Zambia fire infographic</h3>
-          <p>A one-page summary of fire activity across Zambia, built from MODIS observations in FAO’s EarthMap platform.</p>
-          <dl class="meta"><dt>Platform</dt><dd>FAO EarthMap</dd></dl>
+          <p class="eyebrow">Dec 2026 · Fire</p>
+          <h3>Zambia fire infographic, 2001–2025</h3>
+          <p>A one-page summary of 25 years of fire across Zambia, built from MODIS burned-area data in Google Earth Engine. In an average year fire touches 227,000 km², about 30% of the country, and 83% of Zambia burned at least once between 2001 and 2025.</p>
+          <p>Burning peaks late in the dry season: August and September hold 60% of the year’s burned area. The north burns hardest, with Luapula (48% a year), Northern (43%) and Muchinga (38%) at the top. Savanna carries 56% of all burned area, grassland 20% and forest 14%.</p>
+          <dl class="meta"><dt>Method</dt><dd>Burned pixels per year and per month, summed with true pixel areas by province and by land cover group</dd><dt>Data</dt><dd>MODIS MCD64A1 C6.1 burned area (~500 m) · MODIS MCD12Q1 2020 land cover · DMMU and OCHA boundaries</dd><dt>Software</dt><dd>Google Earth Engine · QGIS 4 · Python</dd></dl>
         </div>
       </article>
     </div>
